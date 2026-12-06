@@ -1,5 +1,6 @@
 var createError = require('http-errors');
 var express = require('express');
+var cors = require('cors');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
@@ -12,6 +13,9 @@ var apiRouter = require('./app_api/routes/index');
 require('./app_api/models/db');
 
 var app = express();
+app.use(cors({
+  origin: 'http://localhost:4200'
+}));
 
 // view engine setup
 

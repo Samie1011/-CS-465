@@ -1,0 +1,31 @@
+<div class="container py-4">
+
+  <app-add-trip (tripAdded)="loadTrips()"></app-add-trip>
+
+  @if (selectedTrip) {
+    <app-edit-trip
+      [trip]="selectedTrip"
+      (tripUpdated)="loadTrips()">
+    </app-edit-trip>
+  }
+
+  <h2 class="mb-4">Available Trips</h2>
+
+  <div class="row g-3">
+    @for (trip of trips; track trip.code) {
+      <div class="col-12 col-md-6 col-lg-4">
+
+        <app-trip-card [trip]="trip"></app-trip-card>
+
+        <button
+          type="button"
+          class="btn btn-outline-primary mt-2"
+          (click)="startEditing(trip)">
+          Edit Trip
+        </button>
+
+      </div>
+    }
+  </div>
+
+</div>

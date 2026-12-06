@@ -59,3 +59,13 @@ typings/
 
 # next.js build output
 .next
+
+# Angular generated files
+.angular/
+dist/
+
+# Local Postman workspace files
+.postman/
+
+# Local Postman configuration
+/postman/
