@@ -25,5 +25,6 @@ mongoose.connect(dbURI, {
 
 // Load the trip model
 require('./travlr');
+require('./users');
 
 module.exports = mongoose;

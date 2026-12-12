@@ -1,17 +1,23 @@
+
 const express = require('express');
 const router = express.Router();
+
 const ctrlTrips = require('../controllers/trips');
+const ctrlAuth = require('../controllers/authentication');
+const requireAuth = require('../middleware/authentication');
 
- // GET all trips and POST a new trip
+// Trip collection
 router.route('/trips')
-    .get(ctrlTrips.tripsList)
-    .post(ctrlTrips.tripsAddTrip);
+  .get(ctrlTrips.tripsList)
+  .post(requireAuth, ctrlTrips.tripsAddTrip);
 
- 
- // GET one trip and PUT updates to that trip
+// Individual trip
 router.route('/trips/:tripCode')
-    .get(ctrlTrips.tripsFindByCode)
-    .put(ctrlTrips.tripsUpdateTrip)
-    .delete(ctrlTrips.tripsDeleteTrip);
+  .get(ctrlTrips.tripsFindByCode)
+  .put(requireAuth, ctrlTrips.tripsUpdateTrip)
+  .delete(requireAuth, ctrlTrips.tripsDeleteTrip);
+
+// Administrator login
+router.post('/login', ctrlAuth.login);
 
 module.exports = router;
