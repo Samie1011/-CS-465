@@ -28,6 +28,31 @@ MongoDB stores information as flexible, JSON-like documents, which fits the trip
 
 JavaScript is a programming language used to write application logic, while JSON (JavaScript Object Notation) is a text-based format for representing and exchanging data. JSON does not contain executable functions or application behavior. The Express API returns trip records as JSON, and Angular's HTTP service receives that data and displays it in the administrator interface. Angular also sends JSON in POST and PUT requests when an administrator adds or updates a trip. JSON therefore provides a shared data format across the frontend, backend, and database access layers.
 
+## Administrator Account Setup
+
+The Travlr Getaways administrator account must be created in the local MongoDB database before logging into the Angular administrator application.
+
+1. Install the project dependencies and ensure the MongoDB server is running.
+2. Create a `.env` file in the root project directory containing the following variables:
+
+   ```env
+   JWT_SECRET=your_secure_secret_key
+   ADMIN_EMAIL=admin@travlr.local
+   ADMIN_PASSWORD=your_chosen_password
+   ```
+
+3. Run the following command from the root project directory:
+
+   ```bash
+   node create-test-admin.js
+   ```
+
+4. Once the script successfully creates the account, start the Express server and Angular application.
+
+5. Log in using the administrator email and the password specified in the `.env` file.
+
+**Note:** The `.env` file is excluded from version control to protect credentials. The administrator setup script creates the necessary user record in the local MongoDB database using the application's existing password-hashing functionality.
+
 ### What did I refactor, and why are reusable UI components helpful?
 
 I refactored the original static travel page into an Express MVC application with Handlebars templates. Later, the customer-facing travel controller was updated to read trips from MongoDB instead of relying on the original local JSON file. On the administrator side, I separated the trip listing, trip cards, add form, edit form, and login form into Angular components. I also moved HTTP requests into services and reused a `loadTrips()` method to refresh the cards after changes. These improvements reduced duplicated code, kept each component focused on one responsibility, and made the application easier to maintain, debug, and extend.
